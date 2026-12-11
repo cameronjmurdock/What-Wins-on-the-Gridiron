@@ -2730,7 +2730,7 @@ font-size: 0.88rem;
 </header>
 
 
-<p><strong>Narrative word count:</strong> Replace with a number from 750 to 1,000.</p>
+<p><strong>Narrative word count:</strong> 914</p>
 <section id="the-question" class="level2">
 <h2 class="anchored" data-anchor-id="the-question">The question</h2>
 <p><em>What offensive statistics are the best predictors of an NFL team’s win percentage?</em></p>
@@ -2742,8 +2742,8 @@ font-size: 0.88rem;
 <p>Our model is a multiple linear regression of <code>win_percent</code> on eight different predictors, all defined in the following table:</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 27%">
-<col style="width: 72%">
+<col style="width: 30%">
+<col style="width: 69%">
 </colgroup>
 <thead>
 <tr class="header">
@@ -3071,7 +3071,7 @@ avg_yac                .         </code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>y ~ completion_pct + avg_yds_per_pass + total_run_plays + fumbles_lost + 
     interceptions_thrown
-&lt;environment: 0x12ce1c2e8&gt;</code></pre>
+&lt;environment: 0x125748ae8&gt;</code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3110,7 +3110,7 @@ F-statistic: 118.1 on 5 and 474 DF,  p-value: &lt; 2.2e-16</code></pre>
 <div class="cell-output cell-output-stdout">
 <pre><code>y ~ completion_pct + avg_yds_per_run + avg_yds_per_pass + total_run_plays + 
     fumbles_lost + interceptions_thrown
-&lt;environment: 0x12d13d480&gt;</code></pre>
+&lt;environment: 0x1279ad280&gt;</code></pre>
 </div>
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3211,7 +3211,7 @@ F-statistic: 99.13 on 6 and 473 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="a-new-direction-with-ai" class="level2">
 <h2 class="anchored" data-anchor-id="a-new-direction-with-ai">A new direction with AI</h2>
-<p>After completing our course-based work, we decided that an opportunity to investigate was any potential non-linear relationships between our predictors. With the support of AI, we decided to compare our linear model with a regression tree by comparing their out-of-sample RMSE’s. This helps us to test whether or not the relationships in our linear model are too simple to predict win percentage well, and if so we can investigate further if there are other predictors or predictor combinations that meaningfully contribute to explaining a team’s win percentage.</p>
+<p>After completing our course-based work, we decided that an opportunity to investigate was any potential non-linear relationships between our predictors. With the support of AI, we decided to compare our linear model with a regression tree by seeing how the tree uses different predictors to perform its splits, and by comparing their out-of-sample RMSE’s. This helps us to test whether or not similar predictors are significant, and helps us to see if the relationships in our linear model are too simple to predict win percentage well, and if so we can investigate further if there are other predictors or predictor combinations that meaningfully contribute to explaining a team’s win percentage.</p>
 <div class="cell">
 <details class="code-fold">
 <summary>Show code</summary>
@@ -3324,7 +3324,7 @@ F-statistic: 99.13 on 6 and 473 DF,  p-value: &lt; 2.2e-16</code></pre>
 </section>
 <section id="what-this-means" class="level2">
 <h2 class="anchored" data-anchor-id="what-this-means">What this means</h2>
-<p>After cross validation, the RMSE of our linear model is smaller than the RMSE of the tree-based model. This shows us that the added flexibility in the tree-based model did not improve prediction. Therefore, we can be confident with the predictablity of our linear model and that win percentage is better explain with a linear relationship to our chosen predictors of completion percentage, average yards per pass, total run plays, fumbles lost, interceptions thrown, and forced turnovers.</p>
+<p>From the result of the regression, we see that it first divided team-seasons by average yards per pass. Teams below 5.83 averaged 34.4% wins, while teams at or above 5.83 averaged 57.2%. Later splits on run plays, interceptions, completion percentage, and fumbles separated additional groups, suggesting that the relationship can vary across combinations of team statistics. However, after cross validation, the RMSE of our linear model is smaller than the RMSE of the tree-based model. This shows us that the added flexibility in the tree-based model did not improve prediction. Therefore, we can be confident with the predictablity of our linear model and that win percentage is better explain with a linear relationship to our chosen predictors of completion percentage, average yards per pass, total run plays, fumbles lost, interceptions thrown, and forced turnovers, but we can still appreciate the result of the regression tree that helps us to see that differences average yards per pass is still a significant contributor to differences in win percentage.</p>
 <p><strong>Answer the research question directly. Distinguish statistical evidence from practical importance, state the most consequential limitations, and suggest one sensible next step. Avoid causal claims unless the study design supports them.</strong></p>
 </section>
 <section id="data-and-code" class="level2">
